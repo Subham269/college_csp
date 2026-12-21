@@ -3,7 +3,7 @@
 A browser-based Sudoku game built with Python (Flask), HTML and CSS.
 Pick a level, fill the grid and submit it to see your score and the solution.
 
-**Live demo:** add your Render link here
+**Live demo:** https://college-csp-1.onrender.com/
 
 ## Contents
 - [Features](#features)

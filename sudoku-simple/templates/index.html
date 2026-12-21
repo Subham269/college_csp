@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+  <h1>Sudoku</h1>
+  <p>No number may repeat in a row, column or box.</p>
+
+  <nav aria-label="Difficulty">
+    {% for name in levels %}
+      <a href="/?level={{ name }}" class="{{ 'active' if name == level }}">{{ name | title }}</a>
+    {% endfor %}
+  </nav>
+
+  <form method="post" autocomplete="off">
+    <input type="hidden" name="puzzle" value="{{ puzzle | join('') }}">
+    <div class="grid">
+      {% for n in puzzle %}
+        {% if n %}
+          <input value="{{ n }}" class="given" readonly>
+        {% elif answers is none %}
+          <input name="c{{ loop.index0 }}" maxlength="1" pattern="[1-9]" inputmode="numeric">
+        {% else %}
+          <input value="{{ answers[loop.index0] }}" readonly
+                 class="{{ 'right' if answers[loop.index0] == solution[loop.index0]|string else 'wrong' }}">
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if answers is none %}<button>Submit</button>{% endif %}
+  </form>
+
+  {% if answers is not none %}
+    <h2>You got {{ score }} out of {{ total }} right</h2>
+    <h3>Solution</h3>
+    <div class="grid">
+      {% for n in solution %}<input value="{{ n }}" readonly>{% endfor %}
+    </div>
+  {% endif %}
+
+  <p><a class="new" href="/?level={{ level }}">New puzzle</a></p>
+  </main>
+</body>
+</html>
